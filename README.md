@@ -9,7 +9,7 @@ Tally exports use **HTTP POST carrying read-only XML**. “Read-only/GET” desc
 Requirements: Node.js 22 or newer, Git, and a running TallyPrime company with its HTTP/XML gateway enabled (normally port 9000).
 
 ```sh
-git clone https://github.com/GamaSahil/tally-read-mcp.git
+git clone https://github.com/morton07ai-lab/tally-read-mcp.git
 cd tally-read-mcp
 npm ci
 npm run build
@@ -65,3 +65,5 @@ npm run test:live
 The live test is read-only. Its golden checks expect the explicitly authorized simulated fixtures described in the test report; it does not create them. An unrelated company's records need their own expected values. `TEST_FROM`/`TEST_TO` select the date range. Raw test responses stay in ignored `.local/`. The fixture-posting script was kept outside this project and is not distributed.
 
 Based on the original PNPC Tally MCP reader implementations, under the included ISC license. The original project is unchanged.
+
+For a complete Claude installation and MIS operating prompt, copy [CLAUDE_SETUP_AND_MIS_PROMPT.md](CLAUDE_SETUP_AND_MIS_PROMPT.md). The two relevant historical audit/research notes are bundled in [research/](research/README.md).
