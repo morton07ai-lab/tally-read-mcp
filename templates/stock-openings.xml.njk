@@ -1,0 +1,7 @@
+<ENVELOPE><HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Data</TYPE><ID>ReadOpenings</ID></HEADER><BODY><DESC><STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT></STATICVARIABLES><TDL><TDLMESSAGE>
+<REPORT NAME="ReadOpenings"><FORMS>OpenForm</FORMS></REPORT><FORM NAME="OpenForm"><PARTS>OpenPart</PARTS><XMLTAG>DATA</XMLTAG></FORM><PART NAME="OpenPart"><LINES>OpenLine</LINES><REPEAT>OpenLine : OpenCollection</REPEAT><SCROLLED>Vertical</SCROLLED></PART><LINE NAME="OpenLine"><FIELDS>ItemName,OpeningQty</FIELDS><EXPLODE>BatchPart</EXPLODE><XMLTAG>ROW</XMLTAG></LINE>
+<FIELD NAME="ItemName"><SET>$Name</SET><XMLTAG>name</XMLTAG></FIELD><FIELD NAME="OpeningQty"><SET>$$Number:$$String:$OpeningBalance:"TailUnits"</SET><XMLTAG>opening_qty</XMLTAG></FIELD>
+<PART NAME="BatchPart"><LINES>BatchLine</LINES><REPEAT>BatchLine : BatchAllocations</REPEAT><SCROLLED>Vertical</SCROLLED></PART><LINE NAME="BatchLine"><FIELDS>BatchName,Godown,Qty</FIELDS><XMLTAG>BATCH</XMLTAG></LINE>
+<FIELD NAME="BatchName"><SET>$BatchName</SET><XMLTAG>batch</XMLTAG></FIELD><FIELD NAME="Godown"><SET>$GodownName</SET><XMLTAG>godown</XMLTAG></FIELD><FIELD NAME="Qty"><SET>$$Number:$$String:$OpeningBalance:"TailUnits"</SET><XMLTAG>qty</XMLTAG></FIELD>
+<COLLECTION NAME="OpenCollection"><TYPE>Stock Item</TYPE><FETCH>Name,OpeningBalance,BatchAllocations</FETCH><FILTER>ExactItem</FILTER></COLLECTION><SYSTEM TYPE="Formulae" NAME="ExactItem">$$IsEqual:$Name:"{{ stockItem }}"</SYSTEM>
+</TDLMESSAGE></TDL></DESC></BODY></ENVELOPE>

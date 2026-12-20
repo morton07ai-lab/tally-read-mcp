@@ -1,0 +1,1384 @@
+[
+  {
+    "name": "get_ledgers",
+    "description": "Read all ledger masters and balances, or fuzzy-search an exact ledger name. Returns party and tax metadata.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Rough or partial ledger name to fuzzy-match against. Omit to get the full ledger list instead."
+        }
+      },
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_stock_items",
+    "description": "Read stock item masters, closing quantities and latest GST detail. Not a historical stock position.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_vouchers",
+    "description": "Read posted voucher headers by date, including orders. Use detail or sync tools for stock and ledger lines.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_company_info",
+    "description": "Get the currently open company info from TallyPrime",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_profit_and_loss",
+    "description": "Get the Profit & Loss statement from TallyPrime for a date range",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_balance_sheet",
+    "description": "Get the Balance Sheet from TallyPrime as of a given date",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "description": "As-of date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "asOf"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_trial_balance",
+    "description": "Get the Trial Balance from TallyPrime for a date range",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_groups",
+    "description": "Get all account groups (e.g. Sundry Debtors, Fixed Assets) from TallyPrime",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_voucher_types",
+    "description": "Get all voucher types configured in TallyPrime (e.g. Payment, Sales, Journal)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_cost_centres",
+    "description": "Get all cost centres from TallyPrime",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_stock_summary",
+    "description": "Get the Stock Summary report from TallyPrime as of a given date",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "description": "As-of date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "asOf"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_bills_receivable",
+    "description": "Get outstanding Bills Receivable from TallyPrime as of a given date",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "description": "As-of date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "asOf"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_bills_payable",
+    "description": "Get outstanding Bills Payable from TallyPrime as of a given date",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "description": "As-of date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "asOf"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_cash_flow",
+    "description": "Get the Cash Flow statement from TallyPrime for a date range — Tally's own canned report, reachable directly via a plain Export Data request (confirmed live, unlike the VAT/GST return reports). Returns Tally's native monthly-period breakdown shape (DSPPERIOD/DSPACCINFO arrays) as-is.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_funds_flow",
+    "description": "Get the Funds Flow statement from TallyPrime for a date range — Tally's own canned report, reachable directly via a plain Export Data request. Returns Tally's native monthly-period breakdown shape as-is.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_ratio_analysis",
+    "description": "Get the Ratio Analysis report from TallyPrime for a date range (Working Capital, Current Ratio, Quick Ratio, Inventory Turnover, Debtors/Creditors Turnover, and similar standard ratios) — Tally's own canned report, reachable directly via a plain Export Data request. Returns Tally's native RATIONAME/value array shape as-is.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_sales_register",
+    "description": "Get the Sales Register from TallyPrime for a date range — a month-by-month summary of Sales voucher activity, Tally's own canned report reachable directly via a plain Export Data request. For individual Sales voucher line detail (not just monthly totals), use get_vouchers or get_ledger_vouchers instead.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_purchase_register",
+    "description": "Get the Purchase Register from TallyPrime for a date range — a month-by-month summary of Purchase voucher activity, same design as get_sales_register.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_journal_register",
+    "description": "Get the Journal Register from TallyPrime for a date range — a month-by-month summary of Journal voucher activity, same design as get_sales_register.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_payment_register",
+    "description": "Get the Payment Register from TallyPrime for a date range — a month-by-month summary of Payment voucher activity, same design as get_sales_register. For Receipt vouchers specifically, use get_receipts_and_payments instead — Tally has no separate standalone 'Receipt Register' report reachable this way (confirmed live: 'Could not find Report').",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_receipts_and_payments",
+    "description": "Get the Receipts and Payments report from TallyPrime for a date range — a cash/bank-ledger-wise view combining Receipt and Payment activity, Tally's own canned report. This is the closest reachable equivalent to a standalone Cash Book/Bank Book — Tally's actual 'Cash Book'/'Bank Book' menu reports are not reachable via a plain Export Data request (confirmed live: 'Could not find Report'), even though they're registered report names — for a single cash or bank ledger's own transaction history instead, use get_ledger_vouchers with that ledger's name.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_reorder_status",
+    "description": "Get the Reorder Status report from TallyPrime for a date range — stock items with a reorder level configured, and where their current quantity stands against it (closingStock, onPurchaseOrder, onSaleOrder, reorderLevel, shortfall, minimumQty, requiredQty per row). Tally's own report returns every stock item regardless of reorder setup (confirmed live: a 10,770-item company with no reorder levels configured returned a ~1.4MB all-null dump) — this tool filters that down to only rows that actually have a reorder level set, since that's the only subset the report can say anything useful about. An empty rows array with a note means no items have a reorder level configured at all, not an error — use get_stock_summary for a plain quantity view of every item regardless of reorder setup.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_vat_liability_summary",
+    "description": "Get a UAE VAT liability summary for a date range. Each row is a VAT ledger with its closing balance for the period, classified as input/output/rcm/other — 'rcm' (reverse charge) is kept separate from plain input/output because reverse-charge liability is the thing that's easily missed manually, even though it nets to a wash for most businesses — tagged with how it was found — 'structural' (Tally's own Type-of-duty/tax field is set to VAT on that ledger) or 'name_pattern' (matched Input/Output/Payable/Receivable VAT naming). Both signals are used together, not one alone — confirmed live on real company data that Tally's structural tag is precise but has near-zero recall: every properly-tagged ledger had a zero balance, while the ledgers actually carrying real money were created without that tag set at all. Not filtered by any particular parent group — real companies were confirmed to scatter these ledgers across many different groups, not one standard group. netTotal sums all rows using Tally's own debit/credit sign convention. Not Tally's canned VAT return report (confirmed live it isn't reachable via a plain Export Data request) — reconstructed from ledger balances the same way get_profit_and_loss is. If no matching ledgers exist, returns an explicit note instead of a bare zero — a company with no VAT ledgers (not registered, or unrecognizable naming) is a different fact from a real zero liability period.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_gst_liability_summary",
+    "description": "Get an India GST liability summary for a date range. Same design as get_vat_liability_summary — each row is a GST ledger (CGST/SGST/IGST, input/output/payable/receivable/RCM) with its closing balance for the period, classified as input/output/rcm/other ('rcm' kept separate from input/output — reverse-charge liability is the thing that's easily missed manually), tagged 'structural' (Tally's Type-of-duty/tax field = GST) or 'name_pattern' (matched Input/Output CGST/SGST/IGST or GST Payable/Receivable/RCM naming) — both signals used together for the same reason: confirmed live that Tally's structural tag alone misses every ledger with real activity in a real company file. Deliberately excludes generic expense ledgers that merely mention GST in their name (a freight ledger, a GST write-off/ineligible-ITC ledger) — those aren't tax liability lines and including them would misstate the position. netTotal sums all rows using Tally's own debit/credit sign convention. Not a canned GSTR export — reconstructed from ledger balances. If no matching ledgers exist, returns an explicit note instead of a bare zero.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date, DD-MM-YYYY"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date, DD-MM-YYYY"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_ledger_vouchers",
+    "description": "Read accounting voucher entries for one exact ledger and date range. Inventory-only vouchers are excluded.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ledgerName": {
+          "type": "string",
+          "description": "Exact ledger name"
+        },
+        "from": {
+          "type": "string",
+          "description": "Start date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "ledgerName",
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "sync_to_sql",
+    "description": "Read ledger, group and stock masters into this process SQL cache. Does not sync vouchers or write to Tally.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "sync_vouchers_to_sql",
+    "description": "Read voucher headers for a date range into the SQL cache. Excludes orders, cancelled and optional vouchers. Refreshes the requested slice.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "sync_voucher_items_to_sql",
+    "description": "Read inventory/batch allocation rows for a date range into the SQL cache. Quantities need voucher type and direction handling.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "sync_voucher_ledger_entries_to_sql",
+    "description": "Read signed ledger/bill allocation rows for a date range into the SQL cache. Debit negative, credit positive.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Start date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "End date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "query_sql",
+    "description": "Run a single SELECT in a database read-only transaction against the session cache. Sync relevant tables first; never writes to Tally.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sql": {
+          "type": "string",
+          "description": "A single SELECT statement"
+        }
+      },
+      "required": [
+        "sql"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_audit_log",
+    "description": "Read this connector's append-only audit log — every tool call made through it (read or write), with timestamp, arguments, outcome (success/error/denied), and a best-effort Tally company tag. Entries older than 90 days are permanently deleted (checked once per server startup, not kept indefinitely) — this is not a full historical record beyond that window. Use this to review what an agent actually did against this Tally company, e.g. before trusting a session's claimed results, or to hand a reviewer a plain record of every write made in a given period.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "number",
+          "description": "Max number of most-recent matching entries to return. Defaults to 50."
+        },
+        "toolFilter": {
+          "type": "string",
+          "description": "Only return entries for this exact tool name."
+        },
+        "writesOnly": {
+          "type": "boolean",
+          "description": "Only return write calls (skip reads) — for reviewing what actually changed."
+        },
+        "fromDate": {
+          "type": "string",
+          "description": "Inclusive start date, DD-MM-YYYY. Filters by when the call happened."
+        },
+        "toDate": {
+          "type": "string",
+          "description": "Inclusive end date, DD-MM-YYYY."
+        },
+        "company": {
+          "type": "string",
+          "description": "Only return entries tagged with this exact Tally company name. Tagging is best-effort — a call made before this connector learned which company was open (via get_company_info, get_health_check, or set_company) is stored with no company and won't match any value here."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "summary"
+          ],
+          "description": "'json' (default) returns the raw matching entries. 'summary' returns a compact table with counts by outcome — meant to be handed to someone reviewing what changed, without them needing to parse JSON themselves."
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_health_check",
+    "description": "Check whether this connector is actually safe and working right now: is Tally's gateway reachable, is a company open (and which one), what TALLY_URL it's talking to, whether read-only mode is on, and which tools (if any) are explicitly disabled. Use this before trusting a session, or when something feels off, instead of inferring connector state from a single tool call's success/failure.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_voucher_detail",
+    "description": "Read one voucher by GUID, including native nested ledger, stock, bill, buyer, currency and tracking fields when recorded. Missing fields are not invented.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "guid": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]{8,100}$"
+        }
+      },
+      "required": [
+        "guid"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_outstanding_bills_detail",
+    "description": "Read native receivable or payable bill details as of a date. Preserves report structure and reports available fields; ageing is only valid when due dates are present.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "description": "Date in DD-MM-YYYY format"
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "receivable",
+            "payable"
+          ]
+        }
+      },
+      "required": [
+        "asOf",
+        "side"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_mis_extract_status",
+    "description": "Read company-scoped successful sync ranges, timestamps and exclusions for the current in-memory cache.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_voucher_links",
+    "description": "Read order and tracking allocations in native voucher records for a date range. References are source data, not inferred cross-document matches.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "Date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_stock_batch_position",
+    "description": "Read one stock item batch quantities reconstructed from opening allocations and posted movements up to asOf. Refuses Physical Stock cases; no expiry dates inferred.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "asOf": {
+          "type": "string",
+          "description": "Date in DD-MM-YYYY format"
+        },
+        "stockItem": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "asOf",
+        "stockItem"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  },
+  {
+    "name": "get_mis_reconciliation",
+    "description": "Compare cached voucher ledger legs against zero-sum accounting balance by voucher for a date range. Requires ledger sync first; does not equate invoice totals with revenue.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Date in DD-MM-YYYY format"
+        },
+        "to": {
+          "type": "string",
+          "description": "Date in DD-MM-YYYY format"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "data": {},
+        "meta": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "data",
+        "meta"
+      ]
+    }
+  }
+]
