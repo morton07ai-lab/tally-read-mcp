@@ -1,5 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 import { render } from "./templates.js";
+import { scopeCompanyXml } from './company-context.js';
 export const TALLY_URL = process.env.TALLY_URL ?? "http://localhost:9000";
 const parser = new XMLParser({ ignoreAttributes: false });
 export class TallyConnectionError extends Error {
@@ -9,6 +10,7 @@ export class TallyConnectionError extends Error {
     }
 }
 export async function tallyRequest(xml: string): Promise<unknown> {
+    xml = scopeCompanyXml(xml);
     assertReadOnlyXml(xml);
     let res: Response;
     try {

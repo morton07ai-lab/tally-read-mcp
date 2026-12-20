@@ -1,6 +1,6 @@
 {
   "name": "tally-read-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Standalone read-only TallyPrime MCP with structured MIS extraction",
   "type": "module",
   "main": "dist/index.js",
@@ -11,8 +11,9 @@
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/index.js",
     "start:http": "node --env-file-if-exists=.env dist/http-server.js",
-    "test": "node --test tests/safety.mjs tests/native.mjs",
-    "test:live": "node tests/live.mjs"
+    "test": "node --test tests/safety.mjs tests/native.mjs tests/multicompany.mjs",
+    "test:live": "node tests/live.mjs",
+    "test:companies": "node tests/multicompany-live.mjs"
   },
   "keywords": [
     "mcp",

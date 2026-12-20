@@ -1,6 +1,6 @@
 # Supported scope and remaining edges
 
-All 38 exposed tools were executed through MCP against Tally. This is verification on the documented simulated dataset, not proof for every Tally edition, localization, custom TDL or accounting configuration.
+All 39 exposed tools were executed through MCP against Tally. Company selection and cache separation were also tested across two loaded companies. This is verification on the documented datasets, not proof for every Tally edition, localization, custom TDL or accounting configuration. See [MULTI_COMPANY.md](MULTI_COMPANY.md) for selection and isolation rules.
 
 - The full-voucher reader returns normalized source fields plus native detail. Missing buyer, currency, bill or tracking fields remain absent/null. It does not manufacture identity or document matches.
 - Outstanding bills normalize parallel BILLFIXED/BILLCL/BILLDUE/BILLOVERDUE arrays with length checks. Amounts remain signed alongside an absolute pending amount. Empty results need a bill-wise configuration check. Bill due dates are Tally's reported dates; a master credit period is not substituted.
@@ -10,7 +10,7 @@ All 38 exposed tools were executed through MCP against Tally. This is verificati
 - `get_mis_reconciliation` checks up to 100 voucher balances from cached ledger entries. It reports evidence, not a universal financial certification. Inventory/memorandum vouchers may not have balanced accounting legs. A missing extract is not a zero business balance.
 - VAT/GST summaries are ledger-based, partly name-classified. They are not statutory returns. No populated statutory tax-return or multi-currency case was created or certified.
 - Reorder status can legitimately be empty when reorder levels are not configured. Ratio results can be undefined for a zero denominator.
-- Report caches retain the latest call only. Date-slice syncs accumulate inside one running process. Neither is a durable warehouse or a multi-user database.
+- Each company's report cache retains its latest call; each company's date-slice syncs accumulate inside that company's database in one running process. These are not durable warehouses or user-access boundaries. Closed companies must first be loaded in Tally.
 
 ## Audited additions mapped to this release
 

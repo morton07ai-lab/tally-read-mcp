@@ -1,3 +1,4 @@
+import { currentCompany } from './company-context.js';
 import { PGlite } from "@electric-sql/pglite";
 import { tallyRequest, buildCollectionXml, CollectionField } from "./tally.js";
 import { extractRecords } from "./clean.js";
@@ -24,17 +25,24 @@ function parseTallyDate(s: string): string | null {
     const year = m[3].length === 2 ? `20${m[3]}` : m[3];
     return `${year}-${month}-${day}`;
 }
-// In-memory Postgres (WASM), scoped to this session only. A consultant using
-// this against many different client companies should not have one
-// company's cached vouchers silently outlive the session and mix with the
-// next company's — starting fresh each session avoids that, and clearCache()
-// (called from set_company) avoids the same mixing within a single session
-// that switches companies partway through.
-const db = new PGlite();
-let schemaReady: Promise<void> | null = null;
+// Each resolved company has a separate database and schema lifecycle.
+type CacheState = { db: PGlite; schemaReady: Promise<void> | null; cachedCompanyName: string | null };
+const caches = new Map<string, CacheState>();
+function cache(): CacheState {
+    const company = currentCompany();
+    if (!company) throw new Error('Company context is required before accessing the analysis cache');
+    let state = caches.get(company.key);
+    if (!state) { state = { db: new PGlite(), schemaReady: null, cachedCompanyName: null }; caches.set(company.key, state); }
+    return state;
+}
+const db = new Proxy({} as PGlite, { get(_target, key) {
+    const target = cache().db;
+    const value = Reflect.get(target, key);
+    return typeof value === 'function' ? value.bind(target) : value;
+} });
 async function ensureSchema(): Promise<void> {
-    if (!schemaReady) {
-        schemaReady = db.exec(`
+    if (!cache().schemaReady) {
+        cache().schemaReady = db.exec(`
       CREATE TABLE IF NOT EXISTS ledgers (
         name TEXT PRIMARY KEY,
         parent TEXT,
@@ -144,46 +152,20 @@ async function ensureSchema(): Promise<void> {
       CREATE INDEX IF NOT EXISTS idx_vle_voucher_type ON voucher_ledger_entries(voucher_type);
     `).then(() => undefined);
     }
-    await schemaReady;
+    await cache().schemaReady;
 }
-// Drops every row from every cached table without dropping the tables
-// themselves (ensureSchema's CREATE TABLE IF NOT EXISTS would otherwise
-// leave them empty-but-present anyway, but TRUNCATE is the correct verb for
-// "same shape, no data"). Call this whenever the active Tally company
-// changes — none of these tables track which company their rows came from
-// (confirmed live: they don't even carry a company column), so a session
-// that queries one company and then switches to another must not go on
-// serving the first company's rows under the new company's name.
+// Clears only the database belonging to the resolved request company.
 export async function clearCache(): Promise<void> {
-    if (!schemaReady)
+    if (!cache().schemaReady)
         return; // schema was never created, nothing to clear
-    await schemaReady;
+    await cache().schemaReady;
     await db.exec(`
     TRUNCATE TABLE ledgers, groups, stock_items, vouchers, voucher_items,
       voucher_ledger_entries, profit_and_loss, stock_summary, balance_sheet,
       trial_balance, vat_summary, gst_summary;
   `);
 }
-// Tracks which Tally company the cache currently holds data for — updated at
-// every successful cache write via ensureCacheCompanyMatch below, null until
-// the first one this session. Not a DB column because nothing here needs to
-// survive a session restart; a module variable is enough to compare against.
-let cachedCompanyName: string | null = null;
-// Told explicitly by set_company right after it clears the cache, so this
-// module's own notion of "which company the cache is for" doesn't lag a call
-// behind — harmless either way (the next sync/query below would self-correct
-// at the cost of one redundant TRUNCATE on an already-empty cache), but this
-// keeps the two in sync immediately instead of on the next opportunistic
-// check.
-export function setKnownCompany(name: string): void {
-    cachedCompanyName = name;
-}
-// Tally's gateway has no notion of "who is asking" or "what did the
-// connector expect" — it just answers with whatever company is currently
-// open, however it got switched there (this tool's own set_company, Tally's
-// UI directly, or a connector restart resetting which company Tally reopens
-// on). Re-asks Tally what's actually open right now, the same way
-// set_company's own post-switch check does.
+// Verify Tally honors the request-scoped company variable before accessing its cache.
 async function getActiveCompanyName(): Promise<string | null> {
     const xml = buildCollectionXml("Company", [{ name: "NAME" }], [{ name: "OnlyCurrent", expression: "$$IsEqual:$Name:##SVCurrentCompany" }]);
     const rows = extractRecords(await tallyRequest(xml)) as {
@@ -191,21 +173,7 @@ async function getActiveCompanyName(): Promise<string | null> {
     }[];
     return rows[0]?.NAME ? String(rows[0].NAME) : null;
 }
-// Every cache write and read is gated through this. Detects a company
-// change since the last cache write — regardless of how the switch
-// happened — and truncates the now-mismatched cache before it can be read
-// as if it still belonged to the new company.
-//
-// Hit live on 2026-09-11: a connector update left Tally on "Classic
-// Catering LLC (2020)" mid-way through work on Milan Plus Equestrian
-// Equipment LLC, and four sync_voucher_ledger_entries_to_sql calls silently
-// loaded ~19,500 Classic Catering rows that looked like plausible Milan
-// Plus data — only caught by a manual get_company_info check. Wrong-company
-// data that looks plausible is worse than an error, since it produces
-// confident, wrong client tax figures. This makes that check automatic on
-// every cache write/read instead of something a human has to remember, and
-// every sync's own return message now names the company it actually synced
-// so the mismatch is visible without a separate check.
+// Each cache check runs inside its resolved company context.
 async function ensureCacheCompanyMatch(): Promise<{
     companyName: string;
     wasCleared: boolean;
@@ -217,12 +185,15 @@ async function ensureCacheCompanyMatch(): Promise<{
         throw new Error("Could not determine which company is currently open in Tally — refusing to sync or query the cache " +
             "until this is resolved (check get_health_check).");
     }
-    const previousCompany = cachedCompanyName;
+    if (actual !== currentCompany()?.name) {
+        throw new Error('Tally company does not match this request; refusing to access the cache');
+    }
+    const previousCompany = cache().cachedCompanyName;
     const wasCleared = previousCompany !== null && previousCompany !== actual;
     if (wasCleared) {
         await clearCache();
     }
-    cachedCompanyName = actual;
+    cache().cachedCompanyName = actual;
     return { companyName: actual, wasCleared, previousCompany };
 }
 function num(v: unknown): number | null {

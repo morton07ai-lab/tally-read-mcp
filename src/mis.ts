@@ -1,3 +1,4 @@
+import { currentCompany } from './company-context.js';
 import { handleTool } from './tools.js';
 import { tallyRequest, buildCollectionXml } from './tally.js';
 import { extractRecords } from './clean.js';
@@ -15,24 +16,17 @@ export const misTools = [
     { name: 'get_stock_batch_position', description: 'Read batch positions for one exact stock item at an as-of date. Requires batch tracking. Source query must pass live validation before release.', inputSchema: schema({ asOf: date, stockItem: { type: 'string', minLength: 1 } }, ['asOf', 'stockItem']) },
     { name: 'get_mis_reconciliation', description: 'Compare cached voucher ledger legs against zero-sum accounting balance by voucher for a date range. Requires ledger sync first; does not equate invoice totals with revenue.', inputSchema: schema(range, ['from', 'to']) }
 ];
-let company: string | null = null;
-let history: any[] = [];
-async function current() { const value = JSON.parse(await handleTool('get_company_info', {})); return value?.DATA?.ROW?.NAME ?? JSON.stringify(value); }
-async function scope() { const name = await current(); if (company !== name) {
-    company = name;
-    history = [];
-} }
+const histories = new Map<string, any[]>();
+function history(): any[] { const selected=currentCompany(); if(!selected)throw new Error('Company context required'); let rows=histories.get(selected.key); if(!rows){rows=[];histories.set(selected.key,rows);}return rows; }
 export async function recordExtract(name: string, args: Record<string, unknown>, data: any) { if (name.startsWith('sync_')) {
-    await scope();
     const message = data?.message ?? null;
-    history.push({ tool: name, ...args, completedAt: new Date().toISOString(), rowCount: message ? Number(/Synced (\d+)/.exec(message)?.[1] ?? 0) : null, message, success: true });
+    history().push({ tool: name, ...args, completedAt: new Date().toISOString(), rowCount: message ? Number(/Synced (\d+)/.exec(message)?.[1] ?? 0) : null, message, success: true });
 } }
 export async function handleMis(name: string, args: Record<string, unknown>): Promise<string> {
     const spec = misTools.find(t => t.name === name)!;
     args = normalizeDateArgs(spec.inputSchema as any, args);
     if (name === 'get_mis_extract_status') {
-        await scope();
-        return JSON.stringify({ company, storage: 'in-memory', extracts: history, exclusions: { headers: ['Order-class', 'cancelled', 'optional'], lines: ['cancelled', 'optional'] } });
+        return JSON.stringify({ company: currentCompany()?.name, storage: 'in-memory', extracts: history(), exclusions: { headers: ['Order-class', 'cancelled', 'optional'], lines: ['cancelled', 'optional'] } });
     }
     if (name === 'get_outstanding_bills_detail') {
         const data = JSON.parse(await handleTool(args.side === 'receivable' ? 'get_bills_receivable' : 'get_bills_payable', { asOf: args.asOf }));
